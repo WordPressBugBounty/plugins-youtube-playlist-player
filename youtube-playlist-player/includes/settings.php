@@ -24,9 +24,8 @@ function ytpp_settings() {
             <p>If you enjoy this plugin, do not forget to <a href="https://wordpress.org/support/plugin/youtube-playlist-player/reviews/?filter=5" rel="external">rate it</a>! We work hard to update it, fix bugs, add new features and make it compatible with the latest web technologies.</p>
             <p></p>
             <p style="font-size:14px">
-                <b>Featured plugins:</b>&#32;
-                🔥 <a href="https://getbutterfly.com/wordpress-plugins/active-analytics/" target="_blank" rel="external noopener">Active Analytics</a> and&#32;
-                🚀 <a href="https://getbutterfly.com/wordpress-plugins/lighthouse/" target="_blank" rel="external noopener">WP Lighthouse</a>&#32;
+                <b>Featured plugin:</b>&#32;
+                🚀 <a href="https://getbutterfly.com/wordpress-plugins/lighthouse/" target="_blank" rel="external noopener">WP Lighthouse</a>.&#32;
                 Have you tried our other <a href="https://getbutterfly.com/wordpress-plugins/">WordPress plugins</a>?
             </p>
 

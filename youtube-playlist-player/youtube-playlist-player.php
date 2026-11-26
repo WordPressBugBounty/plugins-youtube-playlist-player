@@ -3,7 +3,7 @@
  * Plugin Name: Playlist Player for YouTube – Fast, Privacy-Friendly Playlists & Channel Feed
  * Plugin URI: https://getbutterfly.com/wordpress-plugins/
  * Description: Fast, privacy-friendly YouTube playlists and channel feeds. Videos only load when a visitor clicks play.
- * Version: 4.9.0
+ * Version: 4.9.1
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: Ciprian Popescu
@@ -33,7 +33,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'YTPP_VERSION', '4.9.0' );
+define( 'YTPP_VERSION', '4.9.1' );
 
 require 'includes/functions.php';
 require 'includes/settings.php';

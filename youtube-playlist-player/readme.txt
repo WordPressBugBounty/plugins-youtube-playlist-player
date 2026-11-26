@@ -3,9 +3,9 @@ Contributors: butterflymedia
 Donate link: https://buymeacoffee.com/wolffe
 Tags: youtube, playlist, video, channel feed, lazy load
 Requires at least: 6.5
-Tested up to: 7.1.3
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.9.0
+Stable tag: 4.9.1
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -52,10 +52,7 @@ Check out more [WordPress plugins here](https://getbutterfly.com/wordpress-plugi
 
 ### From the same author
 
-* [Active Contacts - WordPress CRM & Follow-up Plugin](https://getbutterfly.com/wordpress-plugins/active-contacts/)
-* [LazyClone - Copy a WordPress Site Without FTP](https://getbutterfly.com/wordpress-plugins/lazyclone/)
 * [Lighthouse - WordPress Performance & Speed Optimization Plugin](https://getbutterfly.com/wordpress-plugins/lighthouse/)
-* [Active Analytics - Privacy-Friendly WordPress Analytics Plugin](https://getbutterfly.com/wordpress-plugins/active-analytics/)
 * [ImagePress - WordPress Image Gallery & Community Photo Plugin](https://getbutterfly.com/wordpress-plugins/imagepress/)
 * [eCards - WordPress eCard Plugin with Email Designer](https://getbutterfly.com/wordpress-plugins/wordpress-ecards-plugin/)
 * [Repeater for Gravity Forms - Repeater Field Add-on](https://getbutterfly.com/wordpress-plugins/gravity-forms-repeater-plugin/)
@@ -78,6 +75,9 @@ Check out more [WordPress plugins here](https://getbutterfly.com/wordpress-plugi
 6. Help/Usage
 
 == Changelog ==
+= 4.9.1 =
+* UPDATE: Tested up to WordPress 7.2
+
 = 4.9.0 =
 * SECURITY: The YouTube API key is no longer printed in the page; playlist titles are fetched and cached server-side
 * FEATURE: Click-to-load players (no YouTube requests until a visitor presses play), with an optional notice
