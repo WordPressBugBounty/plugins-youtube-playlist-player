@@ -53,7 +53,6 @@ function ytpp_settings() {
                 current_user_can( 'manage_options' )
             ) {
                 update_option( 'ytpp_rel', isset( $_POST['ytpp_rel'] ) ? intval( $_POST['ytpp_rel'] ) : 0 );
-                update_option( 'ytpp_info', isset( $_POST['ytpp_info'] ) ? intval( $_POST['ytpp_info'] ) : 0 );
                 update_option( 'ytpp_controls', isset( $_POST['ytpp_controls'] ) ? intval( $_POST['ytpp_controls'] ) : 0 );
                 update_option( 'ytpp_privacy', isset( $_POST['ytpp_privacy'] ) ? intval( $_POST['ytpp_privacy'] ) : 0 );
                 update_option( 'ytpp_facade_notice', isset( $_POST['ytpp_facade_notice'] ) ? wp_kses_post( wp_unslash( $_POST['ytpp_facade_notice'] ) ) : '' );
@@ -70,9 +69,6 @@ function ytpp_settings() {
                     <input type="checkbox" name="ytpp_rel" id="ytpp_rel" value="1" <?php checked( 1, (int) get_option( 'ytpp_rel' ) ); ?>> <label for="ytpp_rel">Show suggested videos when the video finishes</label>
                 </p>
                 <p>
-                    <input type="checkbox" name="ytpp_info" id="ytpp_info" value="1" <?php checked( 1, (int) get_option( 'ytpp_info' ) ); ?>> <label for="ytpp_info">Show video title and player actions</label>
-                </p>
-                <p>
                     <input type="checkbox" name="ytpp_controls" id="ytpp_controls" value="1" <?php checked( 1, (int) get_option( 'ytpp_controls' ) ); ?>> <label for="ytpp_controls">Show player controls</label>
                 </p>
                 <p>
@@ -82,7 +78,7 @@ function ytpp_settings() {
 
                 <h3><?php esc_html_e( 'Privacy', 'youtube-playlist-player' ); ?></h3>
 
-                <p>Videos are click-to-load: nothing is requested from YouTube until a visitor presses play.</p>
+                <p>Videos are click-to-load: the player and its cookies are only requested when a visitor presses play. Thumbnails load with the page, from YouTube's image server (i.ytimg.com).</p>
                 <p>
                     <label for="ytpp_facade_notice">Notice shown under the player (optional)</label><br>
                     <input type="text" name="ytpp_facade_notice" id="ytpp_facade_notice" class="large-text" value="<?php echo esc_attr( get_option( 'ytpp_facade_notice' ) ); ?>" placeholder="Playing a video loads it from YouTube, which may set cookies.">

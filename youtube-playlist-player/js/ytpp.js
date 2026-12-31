@@ -43,7 +43,13 @@ const initPlayer = (root) => {
 
         current = index;
         stage.replaceChildren(iframe);
-        items.forEach((el, i) => el.toggleAttribute('aria-current', i === index && !dialog));
+        items.forEach((el, i) => {
+            if (i === index && !dialog) {
+                el.setAttribute('aria-current', 'true');
+            } else {
+                el.removeAttribute('aria-current');
+            }
+        });
 
         if (dialog && !dialog.open) {
             dialog.showModal();

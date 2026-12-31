@@ -4,7 +4,6 @@
  */
 function ytpp_install() {
     add_option( 'ytpp_rel', 0 );
-    add_option( 'ytpp_info', 0 );
     add_option( 'ytpp_controls', 1 );
     add_option( 'ytpp_privacy', 0 );
     add_option( 'ytpp_facade_notice', '' );
@@ -48,8 +47,8 @@ function ytpp_parse_videos( $input ) {
 
         $start = 0;
 
-        if ( preg_match( '~[?&;](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(\d+)s?~', $item, $time ) ) {
-            $start = (int) $time[1] * 3600 + (int) $time[2] * 60 + (int) $time[3];
+        if ( preg_match( '~[?&;](?:t|start)=(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?~', $item, $time ) ) {
+            $start = (int) ( $time[1] ?? 0 ) * 3600 + (int) ( $time[2] ?? 0 ) * 60 + (int) ( $time[3] ?? 0 );
         }
 
         $videos[] = [
@@ -73,7 +72,7 @@ function ytpp_api_get( $endpoint, $args ) {
         return [];
     }
 
-    $cache_key = 'ytpp_' . md5( $endpoint . wp_json_encode( $args ) );
+    $cache_key = 'ytpp_' . md5( $endpoint . $api_key . wp_json_encode( $args ) );
     $cached    = get_transient( $cache_key );
 
     if ( is_array( $cached ) ) {
@@ -93,9 +92,8 @@ function ytpp_api_get( $endpoint, $args ) {
     $data  = is_wp_error( $response ) ? null : json_decode( wp_remote_retrieve_body( $response ), true );
     $items = $data['items'] ?? [];
 
-    if ( $items ) {
-        set_transient( $cache_key, $items, 12 * HOUR_IN_SECONDS );
-    }
+    // Failed and empty replies are kept for 5 minutes, so page views do not wait for YouTube again
+    set_transient( $cache_key, $items, $items ? 12 * HOUR_IN_SECONDS : 5 * MINUTE_IN_SECONDS );
 
     return $items;
 }
@@ -111,7 +109,7 @@ function ytpp_embed_base() {
 }
 
 /*
- * Shared player markup. The iframe is only created on click (see js/ytpp-main.js).
+ * Shared player markup. The iframe is only created on click (see js/ytpp.js).
  *
  * @param array $videos List of [ id, start, title, thumbnail, date ].
  * @param array $args   layout, autoadvance, schema.
@@ -344,6 +342,9 @@ function ytpp_get_channel_videos( $channel_ids, $max_results = 9, $offset = 0 ) 
             ];
         }
     }
+
+    // Newest first across all channels
+    usort( $videos, fn( $a, $b ) => strcmp( $b['date'], $a['date'] ) );
 
     return array_slice( $videos, $offset, $max_results );
 }

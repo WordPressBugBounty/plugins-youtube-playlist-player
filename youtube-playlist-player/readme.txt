@@ -5,7 +5,7 @@ Tags: youtube, playlist, video, channel feed, lazy load
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 4.9.1
+Stable tag: 4.9.2
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -13,7 +13,7 @@ For bloggers and businesses who want YouTube playlists and channel feeds that lo
 
 == Description ==
 
-Show a YouTube player with a playlist, or the latest videos from your channel, on any post or page with one shortcode. Videos are click-to-load: visitors see a lightweight thumbnail, and nothing is requested from YouTube until they press play. That keeps pages fast and makes it easier to respect cookie consent.
+Show a YouTube player with a playlist, or the latest videos from your channel, on any post or page with one shortcode. Videos are click-to-load: visitors see a lightweight thumbnail from YouTube's image server (i.ytimg.com), and the player and its cookies are only requested when they press play. That keeps pages fast and makes it easier to respect cookie consent.
 
 * Click-to-load players for faster pages and better privacy, with an optional notice under the player.
 * Paste full YouTube URLs or video IDs. Add `?t=90` to a URL to start that video at 90 seconds.
@@ -75,6 +75,14 @@ Check out more [WordPress plugins here](https://getbutterfly.com/wordpress-plugi
 6. Help/Usage
 
 == Changelog ==
+= 4.9.2 =
+* PERFORMANCE: Failed or empty replies from YouTube are kept for 5 minutes, so pages stay fast with a wrong API key or a used-up quota
+* FIX: A feed with several channels shows the newest videos of all of them
+* FIX: Start times in minutes or hours only, such as `?t=2m`, are read correctly
+* FIX: Screen readers announce the video that is playing in the playlist
+* UPDATE: The settings page and the readme say that thumbnails load from i.ytimg.com with the page
+* UPDATE: Remove the "Show video title and player actions" option, which did nothing
+
 = 4.9.1 =
 * UPDATE: Tested up to WordPress 7.2
 
